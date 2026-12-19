@@ -15,10 +15,10 @@ npm install
 npm run dev
 ```
 
-## Build for Production
+## Build & Deploy (Cloudflare Workers)
 ```bash
 npm run build
-npm run preview
+npm run deploy
 ```
 
 ## Adding a New TIL Note
