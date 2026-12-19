@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100;
+  }
+}
+
+/* Shiki dual-theme support */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+.prose pre {
+  @apply relative rounded-xl border border-zinc-200/80 p-4 text-sm leading-relaxed dark:border-zinc-800;
+}
+
+.copy-code-btn {
+  @apply absolute top-2.5 right-2.5 rounded-md border border-zinc-300/80 bg-white/90 px-2.5 py-1 text-xs font-medium text-zinc-700 shadow-xs backdrop-blur-xs transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800/90 dark:text-zinc-200 dark:hover:bg-zinc-700;
+}
