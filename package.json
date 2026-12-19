@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "npm run build && npx wrangler deploy"
+    "sync": "node scripts/sync-til.mjs",
+    "deploy": "npm run sync && npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "astro": "^5.7.0",
